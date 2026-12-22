@@ -1,0 +1,33 @@
+{
+  "name": "model-story",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "start": "node build.mjs --serve",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:ui": "node tests/smoke.mjs && node tests/life.mjs && node tests/offices.mjs && node tests/desks.mjs && node tests/opening.mjs && node tests/coach.mjs && node tests/endings.mjs && node tests/lab.mjs",
+    "format": "prettier --write src tests build.mjs",
+    "build:web": "node design/keepsake/preview.mjs --release",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/fusion-pixel-12px-proportional-sc": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.93.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

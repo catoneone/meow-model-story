@@ -1,0 +1,543 @@
+body .coach-target,
+#modal .coach-target {
+  outline: 3px solid #ffd070 !important;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px #211b30bb,
+    0 0 22px #ffb35485 !important;
+  border-radius: 9px;
+  animation: coachPulse 2s ease-in-out infinite alternate;
+}
+@keyframes coachPulse {
+  to {
+    outline-offset: 1px;
+  }
+}
+body.still .coach-target {
+  animation: none;
+}
+body .coach,
+#modal .coach {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: fixed;
+  z-index: 130;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 14px);
+  border-radius: 15px;
+  border: 2px solid #523746;
+  background: #fff3d6;
+  color: #3d2a3a;
+  padding: 8px 9px 8px 10px;
+  box-shadow:
+    inset 0 -3px #f6d8a1,
+    0 4px #382535,
+    0 9px 19px #1a102744;
+  font-size: 15px;
+  line-height: 1.35;
+  pointer-events: none;
+  text-align: left;
+}
+#modal .coach {
+  position: absolute;
+}
+.coach:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: var(--beak);
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #f6d8a1;
+  border: solid #382535;
+  border-width: 0 3px 3px 0;
+}
+.coach.below:after {
+  top: -9px;
+  bottom: auto;
+  transform: translateX(-50%) rotate(225deg);
+  background: #fff3d6;
+  border-width: 0 2px 2px 0;
+}
+.coach .ks-obj {
+  width: 43px;
+  filter: drop-shadow(0 2px #c18a63);
+}
+.coach .whiskers {
+  font-size: 0;
+}
+.coach .whiskers:before {
+  content: '🐱';
+  font-size: 29px;
+}
+.coach strong {
+  display: block;
+  font-size: inherit;
+  color: inherit;
+}
+.coach-trail {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.coach-trail i {
+  display: inline-flex;
+  color: #b99c84;
+  position: relative;
+}
+.coach-trail i:not(:last-child):after {
+  content: '';
+  height: 2px;
+  width: 9px;
+  left: 17px;
+  top: 6px;
+  background: currentColor;
+  position: absolute;
+  border-radius: 2px;
+}
+.coach-trail i.current {
+  color: #b5562c;
+}
+.coach-trail i.done {
+  color: #2c8975;
+}
+body .coach button,
+#modal .coach button {
+  pointer-events: auto;
+  border: 0;
+  min-width: 41px;
+  min-height: 38px;
+  box-shadow: none;
+  padding: 3px;
+  background: transparent;
+  color: #83574c;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+body .coach button:hover,
+#modal .coach button:hover {
+  background: #fadba6;
+}
+@media (max-width: 480px) {
+  body .coach,
+  #modal .coach {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .coach .ks-obj {
+    width: 37px;
+  }
+}
+
+/* The same lock state is used by dock, shortcuts and modal tabs. */
+button[data-locked]:not(.spot),
+#modal button[data-locked]:not(.spot) {
+  cursor: help !important;
+  filter: grayscale(1) !important;
+  opacity: 0.46 !important;
+  transform: none !important;
+}
+.living button.spot[data-locked] {
+  cursor: help;
+}
+.ks-item[data-locked] > span,
+.op-list [data-locked] .sprite {
+  position: relative;
+}
+.ks-item[data-locked] > span:after,
+.op-list [data-locked] .sprite:after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: -5px;
+  width: 16px;
+  height: 18px;
+  background: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18' viewBox='0 0 16 18'%3E%3Cpath d='M4 8V4Q4-1 8 1Q12 1 12 5V8M2 8H14V16H2Z' fill='%23f3f1fa' stroke='%23202536' stroke-width='2'/%3E%3Cpath d='M8 11v3' stroke='%23202536' stroke-width='2'/%3E%3C/svg%3E");
+}
+.ks-dock .ks-item[data-locked] em {
+  display: none;
+}
+.ks-dock .ks-item[data-locked]:hover > span {
+  transform: none;
+}
+#modal .lesson-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+#modal .lesson-tools button {
+  white-space: nowrap;
+  flex: 1 1 auto;
+  font-size: 14px;
+}
+#modal .coach-target:is(input[type='range'], summary) {
+  outline-offset: 2px;
+  animation: none;
+}
+
+/* Resource quantities stay legible even while the panel shortcut is locked. */
+body .ks-header button.ks-stat[data-locked],
+body .ks-clock .ks-cost[data-locked] {
+  opacity: 0.87 !important;
+}
+body .ks-header button.ks-stat[data-locked] svg {
+  opacity: 0.7;
+}
+
+body .coach.conversation {
+  width: min(404px, calc(100vw - 20px));
+  padding: 13px 17px 17px;
+  display: block;
+  border-radius: 17px;
+}
+.desk-talk {
+  width: 100%;
+}
+.desk-words {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.desk-words .heads {
+  width: 56px;
+  height: 56px;
+  box-shadow:
+    0 0 0 2px #ffc98188,
+    0 4px 8px #130d2733;
+  flex-shrink: 0;
+  margin-top: 6px;
+  border-radius: 13px;
+}
+.desk-script {
+  flex: 1;
+  min-width: 0;
+}
+.desk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -4px 0 6px;
+  border-bottom: 1px solid #ffe0be36;
+  padding-bottom: 3px;
+}
+.desk-words b {
+  display: block;
+  color: #ffda91;
+  letter-spacing: 0.045em;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.desk-words p {
+  color: #fff9ed;
+  margin: 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+  font-size: 16px;
+  font-weight: 500;
+}
+.desk-replies {
+  display: flex;
+  gap: 10px;
+  margin-top: 13px;
+}
+body .desk-replies button {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.3;
+  background: #ffffff10;
+  color: #fff4df;
+  font-size: 15px;
+  min-height: 38px;
+  padding: 5px 8px;
+  border: 1px solid #fff3de54;
+  border-radius: 9px;
+}
+body .desk-replies button:first-child {
+  background: #ffda93;
+  color: #412839;
+  border-color: #ffdfab;
+  box-shadow: inset 0 -2px #af6f4044;
+}
+body .desk-replies button:is(:hover, :focus-visible) {
+  background: #ffffff28;
+  transform: translateY(-1px);
+}
+body .desk-replies button:first-child:is(:hover, :focus-visible) {
+  background: #ffe8ae;
+}
+body .desk-replies button:active {
+  transform: translateY(1px);
+}
+body:not(.still) .desk-talk {
+  animation: line-in 0.23s ease both;
+}
+@media (max-width: 480px), (max-height: 530px) {
+  body .coach.conversation {
+    padding: 10px 12px 13px;
+  }
+  .desk-words {
+    gap: 12px;
+  }
+  .desk-words .heads {
+    width: 42px;
+    height: 42px;
+  }
+  .desk-words b {
+    font-size: 16px;
+  }
+  .desk-words p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .desk-replies {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  body .desk-replies button {
+    font-size: 14px;
+  }
+}
+
+/* Keep dialogue on the same smoked glass as the prologue. */
+body .coach.conversation {
+  background: linear-gradient(125deg, #29243dd1, #17182ee0);
+  border: 1px solid #ffe1b49e;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px #ffffff19,
+    0 10px 28px #120f2670;
+}
+body .coach.conversation:after {
+  bottom: -8px;
+  background: #24213a;
+  border: solid #ffe1b49e;
+  border-width: 0 1px 1px 0;
+}
+body .coach:not(.conversation) button,
+#modal .coach button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 53px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 4px 0 10px;
+  border-left: 1px solid #88572a36;
+  border-radius: 0 8px 8px 0;
+  margin-left: 3px;
+}
+
+body .coach.explaining,
+#modal .coach.explaining {
+  width: min(386px, calc(100vw - 16px));
+  gap: 8px;
+}
+.coach.explaining > span {
+  flex: 1;
+  min-width: 0;
+}
+body .explaining .lesson-note,
+#modal .explaining .lesson-note {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #70473c;
+  white-space: normal;
+  margin-block: 4px;
+  text-wrap: pretty;
+}
+.explaining .coach-trail {
+  display: none;
+}
+@media (max-width: 400px) {
+  body .coach.explaining .ks-obj,
+  #modal .coach.explaining .ks-obj {
+    width: 30px;
+  }
+  body .explaining .lesson-note,
+  #modal .explaining .lesson-note {
+    font-size: 13px;
+  }
+}
+#modal .ai-handbook {
+  margin: 0 0 12px;
+}
+#modal .ai-handbook .ai-level {
+  margin: 9px 0 6px;
+}
+#modal .ai-handbook small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#modal .ai-lexicon {
+  border: 1px solid #c18c5955;
+  border-radius: 12px;
+  padding: 0 14px;
+  margin: 14px 0;
+}
+#modal .ai-lexicon summary {
+  padding: 11px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+#modal .ai-lexicon details {
+  border-top: 1px solid #c18c5955;
+}
+#modal .ai-lexicon p {
+  line-height: 1.7;
+  font-size: 15px;
+  margin: 2px 0 14px;
+}
+
+body .coach.briefing,
+#modal .coach.briefing {
+  width: min(394px, calc(100vw - 16px));
+  gap: 10px;
+  padding: 10px 12px;
+}
+#modal .briefing i.heads {
+  flex: none;
+  width: 41px;
+  height: 41px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px #795044;
+}
+#modal .briefing .scene-copy {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  color: #493340;
+  font-weight: 500;
+  font-size: 14px;
+}
+#modal .briefing .scene-copy b {
+  color: #9b4e34;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 2px;
+}
+#modal .briefing .scene-copy strong {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #186c5d;
+}
+@media (max-width: 380px) {
+  #modal .coach.briefing {
+    gap: 8px;
+    padding: 8px 9px;
+  }
+  #modal .briefing i.heads {
+    width: 32px;
+    height: 32px;
+  }
+  #modal .briefing .scene-copy {
+    font-size: 13px;
+  }
+  #modal .coach.briefing button {
+    min-width: 42px;
+    margin-left: 0;
+    padding: 0 0 0 7px;
+  }
+}
+
+/* The active control keeps its own colors. Fading siblings also covers mouse hover. */
+body .coach-target ~ button[inert],
+#modal button[inert]:not(.coach-target),
+#modal summary[inert],
+#modal input[inert],
+#app :is(.ks-dock, .ks-header, .ks-clock) button[inert]:not(.coach-target) {
+  opacity: 0.52;
+  cursor: default;
+}
+#modal .coach [data-lesson-choice],
+body .coach [data-lesson-choice] {
+  min-width: max-content;
+  color: #156154;
+  font-weight: 700;
+}
+
+body .coach.reply-only:after,
+#modal .coach.offscreen:after {
+  display: none;
+}
+body .coach.reply-only .desk-replies button {
+  border-color: #efcc8d;
+  box-shadow: 0 0 8px #f3ac4a22;
+}
+
+body .launch-talk .scene-copy {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.55;
+  font-size: 14px;
+  white-space: normal;
+}
+body .launch-talk .scene-copy b {
+  display: block;
+  color: #9b4e34;
+}
+body .launch-talk .scene-copy small {
+  float: right;
+  font-size: 12px;
+  color: #766052;
+  font-weight: 500;
+}
+body .launch-talk i.heads {
+  flex: none;
+  width: 41px;
+  height: 41px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px #795044;
+}
+body .coach.launch-talk button,
+#modal .coach.launch-talk button {
+  display: block;
+  padding: 4px 13px;
+  margin: 6px 0 1px auto;
+  background: #226c63;
+  color: #fff8df;
+  box-shadow: 0 2px #183e3d;
+}
+body .coach.launch-talk button:hover,
+#modal .coach.launch-talk button:hover {
+  background: #29574d;
+}
+.study-pool {
+  font-size: 13px;
+  text-align: right;
+  margin: 6px 0;
+  font-weight: 600;
+}
+
+body .goal-intro .scene-copy strong {
+  color: #186c5d;
+  margin-top: 4px;
+}
+#modal .coach.goal-intro button {
+  flex: none;
+  padding: 5px 10px;
+}
+#modal .aim-switch.coach-target {
+  background: #f7e7c8;
+}
+#modal .aim-switch.coach-target button:not([aria-pressed='true']) {
+  background: #fff9ed;
+}

@@ -1,0 +1,10 @@
+node_modules/
+test-results/
+*.log
+.DS_Store
+
+/index.html
+/design/keepsake/index.html
+/sites/
+.env*
+.vercel/

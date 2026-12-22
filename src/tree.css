@@ -1,0 +1,279 @@
+.sheet.sheet-tree {
+  width: min(1320px, 96vw);
+}
+.sheet-tree:has([data-cols='2']) {
+  width: min(776px, 96vw);
+}
+.sheet-tree:has([data-cols='3']) {
+  width: min(932px, 96vw);
+}
+.sheet-tree:has([data-cols='4']) {
+  width: min(1120px, 96vw);
+}
+.atlas-head,
+.atlas-key,
+.atlas-head > div,
+.knowledge-line,
+.invention,
+.tech-blurb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.atlas-head,
+.atlas-key {
+  justify-content: space-between;
+  margin: 0;
+  padding: 14px 21px;
+  background: #202942;
+  flex-wrap: wrap;
+}
+.atlas-head b,
+.atlas-key span:nth-child(2) {
+  color: var(--mint);
+}
+.atlas-head span,
+.atlas-key {
+  color: var(--weak);
+}
+.atlas-key span:first-child {
+  color: var(--gold);
+}
+.atlas-key button {
+  margin-left: auto;
+}
+.veiled {
+  vertical-align: -0.13em;
+  width: 1.04em;
+  height: 1.04em;
+}
+.atlas-scroll {
+  margin: 0;
+  overflow: auto;
+  background:
+    radial-gradient(#a5b5ef1a 0.85px, transparent 1px) 1px 0/14px 14px,
+    linear-gradient(130deg, #151c32, #161a31);
+}
+.tech-atlas {
+  position: relative;
+  min-width: calc(190px + 183px * var(--cols));
+  padding: 18px 20px;
+  display: grid;
+  gap: 19px;
+}
+.knowledge-line {
+  gap: 22px;
+  display: grid;
+  grid-template-columns: 85px repeat(var(--cols), minmax(0, 1fr)) 36px;
+}
+.branch-clue {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  position: relative;
+  height: 44px;
+  padding: 0;
+  color: color-mix(in srgb, var(--tone) 56%, #22253d);
+}
+.branch-clue::before {
+  content: '';
+  flex: 1;
+  margin-left: -21px;
+  height: 2px;
+  opacity: 0.6;
+  background: linear-gradient(to right, currentColor 44%, transparent 44%) 0 0/9px 2px;
+  mask-image: linear-gradient(to right, #000, #0006 45%, #000);
+}
+.branch-clue .veiled {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 1px dashed color-mix(in srgb, currentColor 65%, transparent);
+  border-radius: 50%;
+  background: #1d263f;
+}
+.branch-clue:is(:hover, :focus-visible) {
+  color: var(--tone);
+}
+.branch-clue:is(:hover, :focus-visible) .veiled {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tone) 29%, transparent);
+}
+.knowledge-line > b {
+  color: var(--tone);
+  letter-spacing: 0.05em;
+  font-size: 15px;
+  border-left: 3px solid;
+  padding-left: 9px;
+}
+.invention {
+  gap: 10px;
+  isolation: isolate;
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--tone) 42%, #323955);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--tone) 16%, #202841), #1b243e 94%);
+  box-shadow:
+    0 3px 1px #10162b,
+    inset 0 1px #fff1;
+  border-radius: 10px;
+  padding: 6px 8px;
+  transition: opacity 0.14s;
+}
+.invention span {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+.invention b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.invention small {
+  font-size: 12px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.invention.known {
+  border-color: #65d3b4;
+  background: linear-gradient(120deg, #21494f, #223641);
+}
+.invention.known small {
+  color: var(--mint);
+}
+.invention.future {
+  background: #222d46;
+  border-color: #39445e;
+  color: #c5cee0;
+}
+.invention.future small {
+  color: var(--weak);
+}
+.invention.future .gem {
+  filter: saturate(0.63);
+  opacity: 0.76;
+}
+.invention.muted {
+  opacity: 0.55;
+}
+.invention:hover,
+.invention:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px #ffd16837;
+}
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #4a5e80;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.wires .lit {
+  stroke: #69bbaf;
+}
+.wires .highlight-edge {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+.tech-blurb {
+  margin: 10px 0;
+}
+.tech-blurb q {
+  font-size: 12px;
+  color: #a8b5d5;
+}
+.tech-blurb .gem,
+.event-copy .gem {
+  width: 67px;
+  height: 67px;
+}
+.event-copy .gem {
+  float: left;
+  margin: 0 16px 9px 0;
+}
+@media (max-width: 680px) {
+  .atlas-head,
+  .atlas-key {
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .atlas-head > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .atlas-head button {
+    padding: 6px 13px;
+    min-height: 34px;
+    flex: 1;
+  }
+  .atlas-key button {
+    font-size: 12px;
+  }
+  .tech-atlas {
+    min-width: calc(141px + 107px * var(--cols));
+    padding: 12px 9px;
+  }
+  .knowledge-line {
+    grid-template-columns: 66px repeat(var(--cols), minmax(0, 1fr)) 30px;
+    gap: 13px;
+  }
+  .branch-clue::before {
+    margin-left: -12px;
+  }
+  .branch-clue .veiled {
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+  }
+  .knowledge-line > b {
+    font-size: 13px;
+    position: sticky;
+    left: 4px;
+    background: #171e34;
+    z-index: 2;
+    padding-left: 6px;
+  }
+  .invention {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px;
+  }
+  .invention span {
+    text-align: center;
+    gap: 2px;
+  }
+  .invention b {
+    font-size: 13px;
+  }
+  .invention small {
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .invention .gem {
+    width: 36px;
+    height: 36px;
+  }
+  .tech-blurb .gem {
+    width: 47px;
+    height: 47px;
+  }
+}
+@media (max-width: 359px) {
+  .tech-atlas {
+    min-width: calc(99px + 99px * var(--cols));
+    padding-inline: 6px;
+  }
+  .knowledge-line {
+    grid-template-columns: 39px repeat(var(--cols), minmax(0, 1fr)) 28px;
+    gap: 11px;
+  }
+  .atlas-key {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,257 @@
+/* Shared type scale for the dark desk and paper panels. */
+body :is(button, input, select, textarea) {
+  font-variant-numeric: tabular-nums;
+}
+body :is(b, strong) {
+  font-variant-numeric: tabular-nums;
+}
+body :is(input, select, button, summary):focus-visible {
+  outline: 2px solid #df993e;
+  outline-offset: 3px;
+}
+.modal-title:focus-visible,
+.sheet:focus-visible,
+dialog:focus-visible {
+  outline: none;
+}
+.sheet .modal-title h2,
+.sheet.folio .modal-title > h2 {
+  font-weight: 730;
+  letter-spacing: 0.065em;
+  line-height: 1.35;
+}
+.sheet .modal-body :is(h3, h4) {
+  font-weight: 690;
+  letter-spacing: 0.015em;
+}
+.sheet .modal-body :is(.primary, .basic, .question-btn, .tab, .inline) {
+  font-weight: 620;
+}
+.sheet.folio {
+  --tan: #685347;
+  --ink: #372a30;
+}
+.sheet :is(.hint, .option p, .footnote, .tech-blurb q, .identity p, .directory-grid small, .answers p) {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.sheet .modal-body :is(.inline, .text-link, .question-btn, .quiet) {
+  font-size: 14px;
+}
+.sheet .circle-profile :is(.interview-progress, .grade > div, .question-btn, .interview-talk p) {
+  font-size: 14px;
+}
+.sheet .circle-profile .grade > div {
+  grid-template-columns: 36px minmax(0, 1fr) 56px;
+}
+.sheet .modal-body :is(.profile .tag, .needs .dependency, .interview-talk .question-btn > b, .stat em) {
+  font-size: 13px;
+}
+.sheet :is(.stat b, .stat small, .amount, .costs, .pay, .rental-label, .score-body td, .grade b) {
+  letter-spacing: normal;
+}
+.sheet .modal-body .stat > span {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sheet .modal-body .stat b {
+  font-weight: 750;
+}
+.sheet .modal-body .stat em {
+  font-weight: 550;
+}
+.sheet .modal-body :is(.model-name, .model-preview strong, .contact-icon b, .identity strong) {
+  font-weight: 680;
+  letter-spacing: 0.01em;
+}
+.sheet .modal-body .contact-icon b {
+  font-size: 15px;
+}
+.sheet .modal-body .invention b {
+  font-size: 15px;
+  font-weight: 660;
+}
+.sheet .modal-body .invention small {
+  font-size: 13px;
+  font-weight: 580;
+}
+.sheet .modal-body .knowledge-line > b span {
+  font-size: 12px;
+  font-weight: 550;
+}
+.sheet .modal-body .knowledge-line > b {
+  letter-spacing: normal;
+}
+.sheet .life-view :is(.cal-speech p, .cal-counter, .agenda-row, .friendship, .directory-nav, .circle-foot) {
+  line-height: 1.55;
+}
+.sheet .life-view :is(.story-stop span, .tie small, .guide-gain) {
+  font-size: 13px;
+}
+.sheet .life-view .score-body th small {
+  font-size: 12px;
+}
+.sheet .modal-body .question-btn {
+  line-height: 1.5;
+}
+.sheet .modal-body .goal-caption h4 {
+  font-size: 19px;
+}
+.sheet .goal-task .goal-caption p {
+  font-size: 15px;
+}
+.sheet .modal-body .goal-links button {
+  font-size: 14px;
+}
+.sheet .modal-body :is(.goal-task, .hint, .option, .answers) p {
+  text-wrap: pretty;
+}
+.sheet .modal-body .goal-reward {
+  font-size: 16px;
+}
+@media (min-width: 760px) {
+  .sheet
+    .modal-body
+    :is(.option p, .tech-blurb p, .event-copy p, .fate-letter p, .interview-talk p, .identity p) {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .sheet .modal-body :is(.option h4, .subhead) {
+    font-size: 17px;
+  }
+  .sheet .modal-body .goal-caption h4 {
+    font-size: 20px;
+  }
+  .sheet .modal-body :is(.basic, .primary) {
+    font-size: 15px;
+  }
+  .sheet .modal-body .cal-speech p {
+    font-size: 15px;
+  }
+  .sheet .modal-body .hint {
+    font-size: 14px;
+  }
+}
+@media (max-width: 460px) {
+  .sheet .modal-body .stat > span {
+    font-size: 13px;
+  }
+  .sheet .modal-body .stat em {
+    font-size: 11px;
+  }
+  .sheet .modal-body .profile .tag {
+    font-size: 12px;
+  }
+  .sheet .modal-body .goal-caption h4 {
+    font-size: 17px;
+  }
+  .sheet .goal-task .goal-caption p {
+    font-size: 14px;
+  }
+  .sheet .life-view .story-stop span {
+    font-size: 12px;
+  }
+  .sheet .modal-body .inline {
+    font-size: 13px;
+  }
+}
+
+code,
+pre,
+kbd {
+  font-family: Jet, var(--game-text);
+}
+.sheet .member .pay-row {
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  padding-top: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sheet .member .pay-row .pay {
+  font: 500 13px/1.6 var(--game-text);
+  display: flex;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+  flex: 1 1 130px;
+  color: var(--weak);
+}
+.sheet .member .pay-row .pay span {
+  white-space: nowrap;
+}
+.sheet .pay-row .pay b {
+  font-size: 15px;
+  color: var(--gold);
+  margin-left: 2px;
+}
+.sheet .member .pay-row button {
+  margin-left: auto;
+}
+.sheet .rd-option .tech-blurb .gem {
+  border-radius: 10px;
+  background-color: #191c30;
+  box-shadow:
+    0 0 0 1px #735338,
+    0 0 0 2px #ecc785,
+    0 3px 5px #4d301b40;
+}
+.sheet .modal-body .rd-option .tech-blurb q {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--weak);
+}
+.sheet .rd-option .tech-blurb p {
+  margin: 0;
+}
+.sheet .modal-body .rd-option.mastered .tags .tag {
+  font-weight: 600;
+}
+.sheet.folio .life-view .agenda-row .guide-gain {
+  font-size: 12px;
+}
+.sheet.folio .score-ribbon nav button {
+  text-align: center;
+}
+.sheet.folio .life-view .score-note {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sheet.folio .life-view .circle-profile .identity p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+@media (max-width: 540px) {
+  .sheet .member .pay-row .pay {
+    display: grid;
+    gap: 1px;
+  }
+  .sheet .pay-row .pay b {
+    font-size: 14px;
+  }
+  .sheet .pay-row .pay span {
+    display: grid;
+    grid-template-columns: 3.4em auto;
+    align-items: baseline;
+  }
+  .sheet .modal-body .study-tabs:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet .modal-body .study-tabs .study-tab {
+    padding-inline: 4px;
+    gap: 5px;
+  }
+  .sheet
+    .modal-body
+    :is(.quick button, .scorebook a, .ref-row strong, .vc-tag small, .rental-label small, .vc-route) {
+    font-size: 12px;
+  }
+  .sheet.folio .life-view .agenda-row .guide-gain {
+    font-size: 11.5px;
+  }
+  .sheet.folio .life-view .score-tabs span {
+    font-size: 12px;
+  }
+}
