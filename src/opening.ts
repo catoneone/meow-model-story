@@ -1,5 +1,6 @@
 import { experience, promises, type Familiarity } from './literacy.ts'
 import { defaultName } from './naming.ts'
+import { english, languageMenu } from './locale/index.ts'
 import * as G from './game.ts'
 import * as W from './world.ts'
 import * as T from './training.ts'
@@ -16,11 +17,12 @@ export function title(resume: G.Game | null, checkpoint: boolean, sound: boolean
   const item = (id: string, text: string, extra = '') =>
     `<button data-go="${id}" class="title-item"><i aria-hidden="true"></i><span>${text}${extra}</span></button>`
   return `<main class="title-screen">
+ ${languageMenu()}
  <div class="startup-rooftop" aria-hidden="true"></div>
  <div class="startup-portrait-cover" aria-hidden="true"></div>${sky}
  <div class="title-controls">${control('album', 'album', '创业相册')}${soundKey(sound)}${control('help', 'help', '玩法手册')}</div>
  <div class="title-center">
- <h1 class="startup-wordmark" aria-label="大模型物语"></h1>
+ <h1 class="startup-wordmark" aria-label="大模型物语">${english ? '<span>Meow</span><span>Model Story</span>' : ''}</h1>
  <nav class="title-actions" aria-label="标题菜单">
  ${resume ? item('resume', '继续游戏', `<small>${esc(resume.name)}　${dateOf(resume.turn)}</small>`) : ''}
  ${item('new', '新游戏')}
@@ -88,7 +90,7 @@ export function creation(s: G.Game, sound: boolean) {
  <h1>创办公司</h1><span class="create-rule"></span><div class="title-controls">${soundKey(sound)}${control('settings', 'settings', '游戏设置')}</div></header>
  <div class="create-grid">
    <section class="create-setting">
-     <div class="city-heading"><div class="pick-locations" role="group" aria-label="创业地点">${birthplace(s)}</div><span class="start-stamp">2022 <b>年</b> 12 <b>月</b></span></div>
+     <div class="city-heading"><div class="pick-locations" role="group" aria-label="创业地点">${birthplace(s)}</div><span class="start-stamp">${english ? 'Dec 2022' : '2022 <b>年</b> 12 <b>月</b>'}</span></div>
      <div class="scene create-view">${roomArt(s)}</div>
      <div class="create-info">
        <p class="quote" aria-live="polite">${origins[s.origin].quote}</p>

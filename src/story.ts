@@ -1,3 +1,4 @@
+import { tr, english } from './locale/index.ts'
 import * as G from './game.ts'
 import * as W from './world.ts'
 import * as T from './training.ts'
@@ -251,6 +252,7 @@ export function startScene(
   leave: () => void,
 ) {
   const lines: Beat[] = JSON.parse(root.dataset.lines!)
+  for (const line of lines) line[1] = tr(line[1])
   const get = (q: string) => root.querySelector<HTMLElement>(q)!
   const text = get('.story-copy'),
     by = get('.story-by'),
@@ -322,7 +324,7 @@ export function startScene(
       }
       const char = chars[n++]
       text.textContent += char
-      timer = window.setTimeout(type, /[，。！？…]/.test(char) ? 90 : 25)
+      timer = window.setTimeout(type, /[，。！？….?!]/.test(char) ? 90 : english ? 13 : 25)
     }
     type()
   }

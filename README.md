@@ -1,10 +1,12 @@
 # 大模型物语 · Meow Model Story
 
-**简体中文** · [English](README.en.md)　｜　[**在线试玩 · Play now**](https://meow-model-story.zhiyuanalwang.chatgpt.site/)　｜　[反馈 · Issues](https://github.com/catoneone/meow-model-story/issues)
+**简体中文** · [English](README.en.md)　｜　[**中文试玩**](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=zh) · [**Play in English**](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en)　｜　[反馈 · Issues](https://github.com/catoneone/meow-model-story/issues)
 
 **四人一猫，开局零张卡。** 回到 2022 年，你会怎么经营一家大模型公司？
 
-*Four founders, one cat, zero GPUs. Run an AI startup in this pixel-art management sim. The game is in Simplified Chinese.*
+*Four founders, one cat, zero GPUs. Run an AI startup in this pixel-art management sim. Play in English or Simplified Chinese.*
+
+标题页和游戏设置里都能切换中英文。两种语言共用同一份本地存档，切换时会保留公司名和游戏进度。
 
 [![杭州创业小屋实机画面，四位创始人在办公，橘猫在睡觉。点击试玩](docs/office.png)](https://meow-model-story.zhiyuanalwang.chatgpt.site/)
 
@@ -56,7 +58,7 @@ npx --yes serve sites/meow-model-story/dist
 | [design/keepsake/](design/keepsake/) | 喵算手记界面和网页构建 |
 | [tests/](tests/) | 经营规则测试和浏览器试玩脚本 |
 
-`npm run check` 运行类型检查和单元测试。浏览器测试需要本机安装 Chrome。先执行 `npm run build`，再运行 `node tests/coach.mjs`。也可以把本地网页版的网址作为参数传给该脚本。
+`npm run check` 运行类型检查和单元测试。浏览器测试需要本机安装 Chrome。先执行 `npm run build`，再运行 `node tests/coach.mjs`。也可以把本地网页版的网址作为参数传给该脚本。运行 `node tests/language.mjs` 可检查双语入口和存档兼容性。
 
 欢迎在 [Issues](https://github.com/catoneone/meow-model-story/issues) 分享你的创业故事或报告问题。反馈故障时请附上游戏月份、创始人出身、操作顺序和预期结果，隐去个人信息。
 

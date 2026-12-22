@@ -21,7 +21,11 @@ const options = [
   '大力出奇迹',
   '加班到收敛',
 ]
-export function randomName(current: string) {
-  const available = options.filter((v) => v !== current)
+const englishOptions = [
+  'Purrplexity', 'Nine Lives', 'CatGPT', 'Loss Vegas', 'Deep Nap', 'One More GPU',
+  'Softmaxxing', 'Token Broke', 'Overfit Inc', 'No Grad', 'Meow of MoE', 'Batch Cat',
+]
+export function randomName(current: string, english = false) {
+  const available = (english ? englishOptions : options).filter((v) => v !== current)
   return available[Math.floor(Math.random() * available.length)]
 }

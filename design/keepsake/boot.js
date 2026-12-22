@@ -6,6 +6,20 @@ export async function boot({ packs, css, js }) {
   const pct = root.querySelector('.pct')
   const message = root.querySelector('.message')
   const button = root.querySelector('button')
+  let language = new URLSearchParams(location.search).get('lang')
+  try { language ||= JSON.parse(localStorage.getItem('model-story.v2.language')) } catch {}
+  const en = language === 'en'
+  if (en) {
+    root.setAttribute('aria-label', 'Loading game')
+    document.documentElement.lang = 'en'
+    document.title = 'Meow Model Story'
+    const caption = root.querySelector('.caption')
+    caption.textContent = document.title
+    caption.style.cssText = 'letter-spacing:-.03em;font-size:clamp(21px,7vw,30px)'
+    rail.setAttribute('aria-label', 'Loading progress')
+    message.textContent = 'Opening the office'
+    button.textContent = 'Retry'
+  }
   const frame = () => new Promise((resolve) => requestAnimationFrame(resolve))
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
   let current = -1
@@ -106,7 +120,7 @@ export async function boot({ packs, css, js }) {
   async function prepare() {
     let sheet
     do {
-      message.textContent = '正在加载游戏资源'
+      message.textContent = en ? 'Loading game assets' : '正在加载游戏资源'
       const queue = [...pending]
       async function worker() {
         while (queue.length) {
@@ -129,9 +143,9 @@ export async function boot({ packs, css, js }) {
         ...Array.from({ length: 4 }, worker),
       ])
       if (sheet && !pending.size) break
-      await retry('部分资源未加载，点击重试')
+      await retry(en ? 'Some files failed to load' : '部分资源未加载，点击重试')
     } while (true)
-    message.textContent = '正在布置办公室'
+    message.textContent = en ? 'Setting up your office' : '正在布置办公室'
     show(97)
     const style = document.createElement('style')
     style.textContent = sheet.replace(
@@ -169,7 +183,7 @@ export async function boot({ packs, css, js }) {
     ])
     await frame()
     show(100)
-    message.textContent = '准备就绪'
+    message.textContent = en ? 'Ready!' : '准备就绪'
     await sleep(190)
     root.style.opacity = '0'
     await sleep(300)
@@ -185,7 +199,7 @@ export async function boot({ packs, css, js }) {
   try {
     await prepare()
   } catch {
-    await retry('启动中断，请重新加载')
+    await retry(en ? 'Couldn’t load the game' : '启动中断，请重新加载')
     location.reload()
   }
 }

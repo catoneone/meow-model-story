@@ -204,6 +204,7 @@ ${await readFile('src/folio.css', 'utf8')}
 ${await readFile('src/experiments.css', 'utf8')}
 ${await readFile('src/typography.css', 'utf8')}
 ${await readFile('src/story.css', 'utf8')}
+${await readFile('src/locale.css', 'utf8')}
 </style>
 </head><body>
 <div id="app"></div><dialog aria-labelledby="dialog-title" id="modal"></dialog>

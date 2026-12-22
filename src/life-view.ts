@@ -1,3 +1,4 @@
+import { tr } from './locale/index.ts'
 import { postcard } from './actors.ts'
 import { roomFor } from './offices.ts'
 import * as G from './game.ts'
@@ -246,6 +247,8 @@ export function explore(id: string, s?: S) {
     v = Number(arg)
   switch (cmd) {
     case 'resume':
+      // Only resume-<person id> opens a CV. The title screen owns plain "resume".
+      if (!arg || !Number.isInteger(v)) return
       via = -2
       center = v
       bond = -1
@@ -483,6 +486,7 @@ function directory(s: S) {
         : W.united(s, p.id) &&
           (!category || (category === 1 && W.canRefer(s, p)) || category === 3 + p.firm)) &&
       [p.name, p.school, p.role, p.last, W.firmName(s, p.firm)]
+        .map(tr)
         .join(' ')
         .toLowerCase()
         .includes(search.trim().toLowerCase()),

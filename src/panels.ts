@@ -1,3 +1,4 @@
+import { languageMenu } from './locale/index.ts'
 import { handbook, glossary } from './literacy.ts'
 import { hasRoadmap, roadmap, pathOptions, paths } from './roadmap.ts'
 import { objective } from './objectives.ts'
@@ -1321,6 +1322,7 @@ function settings(o: Options) {
   const setting = (name: string, key: string, yes: boolean) =>
     btn(key, name + '<i class="switch ' + (yes ? 'yes' : '') + '"></i>', 'setting')
   return (
+    languageMenu() +
     setting('游戏音效', 'sound', o.sound) +
     setting('场景动效', 'motion', o.motion) +
     info(

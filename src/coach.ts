@@ -1,3 +1,4 @@
+import { localize } from './locale/index.ts'
 import { makeGate, lessonOptions } from './lesson-gate.ts'
 import { explain } from './literacy.ts'
 import { forecast, supportPreview, studyFor, studyEstimate, type Game } from './game.ts'
@@ -342,6 +343,8 @@ export function makeCoach(dialog: HTMLDialogElement, persist: () => void) {
         (el) => el.getClientRects().length && !el.matches(':disabled,[data-locked]'),
       )
     if (!target || target.hasAttribute('data-locked')) return
+    // The translated layout can change the target's scroll position on small screens.
+    localize(parent)
     if (
       scroll &&
       dialog.open &&
@@ -450,6 +453,7 @@ export function makeCoach(dialog: HTMLDialogElement, persist: () => void) {
         if (name) choices.push(name)
       }
     }
+    localize(tip)
     const current = tip
     gate.restrict(
       parent,

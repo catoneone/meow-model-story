@@ -1,3 +1,4 @@
+import { tr } from './locale/index.ts'
 import { goal, maxSteps, type Trainer, type Sorter, type Pipeline, type Laboratory } from './lab-sim.ts'
 
 type C = CanvasRenderingContext2D
@@ -31,7 +32,7 @@ function text(
   c.textAlign = align
   c.textBaseline = 'middle'
   c.font = '600 ' + size + 'px Nunito,"Noto Sans SC Variable","Microsoft YaHei UI",sans-serif'
-  c.fillText(t, x, y)
+  c.fillText(tr(t), x, y)
 }
 function dot(c: C, x: number, y: number, r: number, color: string) {
   c.beginPath()

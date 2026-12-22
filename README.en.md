@@ -1,12 +1,12 @@
 # Meow Model Story · 大模型物语
 
-[简体中文](README.md) · **English**　|　[**Play in your browser**](https://meow-model-story.zhiyuanalwang.chatgpt.site/)　|　[Issues](https://github.com/catoneone/meow-model-story/issues)
+[简体中文](README.md) · **English**　|　[**Play in your browser**](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en)　|　[Issues](https://github.com/catoneone/meow-model-story/issues)
 
 **Four founders, one cat, zero GPUs.** It’s December 2022. How would you run an AI startup?
 
-The game is in **Simplified Chinese**. The [first-month guide](#your-first-month) translates the controls you’ll need to get started.
+Play in **English or Simplified Chinese**. Switch languages on the title screen or in Settings without starting over. The links here open the English version.
 
-[![Four founders at work and an orange cat asleep in the Hangzhou office. Click to play.](docs/office.png)](https://meow-model-story.zhiyuanalwang.chatgpt.site/)
+[![Four founders at work and an orange cat asleep in the Hangzhou office. Click to play.](docs/office.png)](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en)
 
 You’ve just rented two A100s. Lin Che wants one to remove duplicates from the training data. Put both on the training run and you could ship sooner. Spare one for research and you’ll get more control over how much code goes into the next model. Rent comes due at the end of the month. Your first customer still hasn’t signed.
 
@@ -21,20 +21,20 @@ You’ve just rented two A100s. Lin Che wants one to remove duplicates from the 
 
 ## Your first month
 
-[Launch the game](https://meow-model-story.zhiyuanalwang.chatgpt.site/) and follow the highlighted controls. Here’s a quick guide to the opening screens.
+[Launch the game](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en) and follow the highlighted controls. Here’s a quick guide to the opening screens.
 
 | On screen | What to do |
 | --- | --- |
-| 新游戏 | Start a new game. Pick a city and a founder background, then name your company. |
-| 不熟悉术语 | Choose this for in-game explanations of technical terms in Chinese. |
-| 开始创业 | Meet your co-founders and move into your first office. |
-| 算力 | Rent your first GPUs. |
-| 训练 | Start a training run. The tutorial offers a one-billion-parameter model (1B). |
-| 研发 | Reserve staff and GPU time for your first research project. |
-| 日程 · 结束本月 | Plan your schedule, then end the month to see progress and expenses. |
-| 继续游戏 | Resume your automatic save from the title screen. |
+| New Game | Start a new game. Pick a city and a founder background, then name your company. |
+| New to AI | Choose this for in-game explanations of technical terms. |
+| Start Company | Meet your co-founders and move into your first office. |
+| GPUs | Rent your first GPUs. |
+| Train | Start a training run. The tutorial offers a one-billion-parameter model (1B). |
+| R&D | Reserve staff and GPU time for your first research project. |
+| Plan · End Month | Plan your schedule, then end the month to see progress and expenses. |
+| Continue | Resume your automatic save from the title screen. |
 
-Saves are local to the current browser and site. Changing devices, browsers or URLs won’t transfer your progress. The settings menu (游戏设置) also has a separate manual save slot.
+Saves are local to the current browser and site. Switching languages keeps your progress. Saves do not sync across devices or browsers. Settings also has a separate manual save slot.
 
 ## Run locally
 
@@ -67,7 +67,7 @@ Open the URL printed by the server. This edition loads its assets over HTTP. The
 | [design/keepsake/](design/keepsake/) | Web edition UI and build scripts |
 | [tests/](tests/) | Simulation rules and browser playthroughs |
 
-Run `npm run check` for type checking and unit tests. For the tutorial playthrough, install Chrome, run `npm run build`, then run `node tests/coach.mjs`. The script also accepts the URL of a locally served web build.
+Run `npm run check` for type checking and unit tests. For the tutorial playthrough, install Chrome, run `npm run build`, then run `node tests/coach.mjs`. The script also accepts the URL of a locally served web build. Run `node tests/language.mjs` to check both languages and save compatibility.
 
 Share a story from your run or report a bug in [Issues](https://github.com/catoneone/meow-model-story/issues). For bugs, please include the in-game month, founder background, steps and expected outcome. Leave out personal information.
 

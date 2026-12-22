@@ -1,0 +1,165 @@
+.game-language {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 14px;
+  width: fit-content;
+  background: #202344d9;
+  color: #fff5df;
+  box-shadow:
+    0 2px 0 #150f3650,
+    inset 0 0 0 1px #fffaec55;
+  backdrop-filter: blur(12px);
+}
+.game-language button {
+  font:
+    850 15px/1.2 Nunito,
+    'Noto Sans SC Variable',
+    sans-serif;
+  border: 0;
+  color: inherit;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  letter-spacing: 0;
+}
+.game-language button:hover {
+  background: #ffffff23;
+}
+.game-language button[aria-pressed='true'] {
+  background: #ffe5a5;
+  color: #302744;
+}
+.title-screen > .game-language {
+  position: absolute;
+  z-index: 4;
+  left: clamp(18px, 2.6vw, 50px);
+  top: clamp(17px, 3vh, 40px);
+}
+.modal-body .game-language {
+  margin: 0 auto 16px;
+}
+html:lang(en) .title-screen .startup-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: none !important;
+  container-type: inline-size;
+}
+.startup-wordmark span {
+  font:
+    950 16cqw/0.97 Nunito,
+    sans-serif;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: #fff7db;
+  -webkit-text-stroke: 1.9cqw #2c224e;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.85cqw #7ecbd1,
+    0 1.7cqw #2c224e;
+}
+.startup-wordmark span:first-child {
+  font-size: 22cqw;
+  color: #ffdb75;
+  text-shadow:
+    0 0.85cqw #e28254,
+    0 1.7cqw #2c224e;
+  transform: rotate(-4deg);
+  margin-bottom: -0.4cqw;
+}
+html:lang(en) :is(button, h1, h2, h3, h4, b, small, input, p, span) {
+  letter-spacing: normal;
+}
+html:lang(en) .startup-wordmark span {
+  letter-spacing: -0.05em;
+}
+html:lang(en) .invention :is(b, small) {
+  display: block;
+  font:
+    800 12px/1.2 Nunito,
+    sans-serif;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html:lang(en) .invention small {
+  font-weight: 700;
+  font-size: 11px;
+}
+html:lang(en) .knowledge-line > b,
+html:lang(en) .knowledge-line > b span {
+  font:
+    800 11px/1.23 Nunito,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+html:lang(en) .brand h1 {
+  font:
+    950 clamp(16px, 4.4vw, 23px)/1 Nunito,
+    sans-serif;
+}
+html:lang(en) .brand h1 span {
+  margin-left: 0.2em;
+}
+html:lang(en) :is(.op-txt, .ks-time, .coach, .story-copy, .brand h1) {
+  font-family: Nunito, sans-serif;
+}
+@media (max-width: 780px) {
+  html:lang(en) body:not(.new-game) .scene-tools .location:before {
+    content: 'Rent office';
+  }
+}
+html:lang(en) .coach strong {
+  font-size: 14px;
+  line-height: 1.25;
+}
+html:lang(en) .coach .lesson-note {
+  font-size: 12px;
+  line-height: 1.25;
+}
+@media (max-width: 600px) {
+  html:lang(en) .sheet-rd .lab-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  html:lang(en) .sheet-rd .lab-links .inline {
+    font-size: 14px;
+    justify-content: center;
+  }
+  html:lang(en) .origin-pick :is(b, strong) {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  html:lang(en) .origin-pick small {
+    font-size: clamp(9px, 2.65vw, 12px);
+  }
+  html:lang(en) :is(.modal-title, .tabs) button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  html:lang(en) .op-txt {
+    font-size: 12px;
+  }
+  html:lang(en) .creation .start-level button {
+    font-size: 12px;
+  }
+}
+html:lang(en) :is(.modal-body, .coach, .story-copy, .creation) {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@media (max-width: 620px) {
+  .title-screen > .game-language {
+    left: 12px;
+    top: 12px;
+    padding: 3px;
+  }
+  .game-language button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}

@@ -16,6 +16,7 @@ import { makeCoach } from './coach.ts'
 import { assist } from './departments.ts'
 import * as Fate from './fates.ts'
 import { defaultName, randomName } from './naming.ts'
+import { chooseLanguage, english, names, watchLanguage } from './locale/index.ts'
 import { title, creation, refreshCreation, welcome, playIntro } from './opening.ts'
 import { resetStaff } from './workroom.ts'
 import * as O from './offices.ts'
@@ -74,6 +75,9 @@ function restore(key: string): G.Game | null {
     return null
   }
 }
+const languageParam = new URLSearchParams(location.search).get('lang')
+chooseLanguage((languageParam || load('language')) === 'en' ? 'en' : 'zh')
+watchLanguage()
 const prev = restore('auto')
 const reload =
   (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type ===
@@ -172,6 +176,10 @@ function show(text: string) {
 }
 let scene: ReturnType<typeof startScene> | undefined
 function render(keep = false, lead?: { d: string; pick?: string }) {
+  if (english) {
+    const current = setup && !selecting && resume ? resume : s
+    names(current.name, current.archive, current.life.roster)
+  }
   scene?.stop()
   scene = undefined
   coach.clear()
@@ -693,7 +701,7 @@ function click(go: string) {
       setup && selecting ? '#start-name' : '#rename input',
     )
     if (!field) return
-    field.value = randomName(field.value)
+    field.value = randomName(field.value, english)
     if (setup) s.name = field.value
     return
   }
@@ -725,6 +733,7 @@ function click(go: string) {
     }
     setup = true
     selecting = go !== 'title'
+    if (selecting && english && s.name === defaultName) s.name = 'Meow Labs'
     if (selecting) s = G.founding(s.name, s.region, s.origin, s.life.seed)
     familiarity = 0
     welcomeStep = 'city'
@@ -760,7 +769,7 @@ function click(go: string) {
     s.tutorial = freshTutorial()
     s.tutorial.literacy = familiarity
     s.coaching = true
-    s.name = s.name.trim() || defaultName
+    s.name = s.name.trim() || (english ? 'Meow Labs' : defaultName)
     if (dialog.open) dialog.close()
     dialog.innerHTML = ''
     page = ''
@@ -1056,6 +1065,21 @@ document.addEventListener('click', (e) => {
   if (!(e.target instanceof Element)) return
   const b = e.target.closest<HTMLButtonElement>('button')
   if (b && !b.disabled) {
+    const lang = b.dataset.language
+    if (lang === 'en' || lang === 'zh') {
+      chooseLanguage(lang)
+      store('language', lang)
+      const url = new URL(location.href)
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', lang)
+        try { history.replaceState(history.state, '', url) } catch { /* embedded player */ }
+      }
+      if (setup && [defaultName, 'Meow Labs'].includes(s.name)) s.name = english ? 'Meow Labs' : defaultName
+      root.replaceChildren()
+      toast.classList.remove('visible')
+      render()
+      return
+    }
     if (!setup && !opening) {
       const reason = need(s, b.dataset.go || '')
       if (reason) {
