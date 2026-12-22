@@ -1,12 +1,12 @@
 # Meow Model Story · 大模型物语
 
-[简体中文](README.md) · **English**　|　[**Play in your browser**](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en)　|　[Issues](https://github.com/catoneone/meow-model-story/issues)
+[简体中文](README.md) · **English**　|　[**Play in your browser**](https://catoneone.github.io/meow-model-story/?lang=en)　|　[Issues](https://github.com/catoneone/meow-model-story/issues)
 
 **Four founders, one cat, zero GPUs.** It’s December 2022. How would you run an AI startup?
 
 Play in **English or Simplified Chinese**. Switch languages on the title screen or in Settings without starting over. The links here open the English version.
 
-[![Four founders at work and an orange cat asleep in the Hangzhou office. Click to play.](docs/office.png)](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en)
+[![Four founders at work and an orange cat asleep in the San Francisco office. Click to play.](docs/office-en.jpg)](https://catoneone.github.io/meow-model-story/?lang=en)
 
 You’ve just rented two A100s. Lin Che wants one to remove duplicates from the training data. Put both on the training run and you could ship sooner. Spare one for research and you’ll get more control over how much code goes into the next model. Rent comes due at the end of the month. Your first customer still hasn’t signed.
 
@@ -21,7 +21,7 @@ You’ve just rented two A100s. Lin Che wants one to remove duplicates from the 
 
 ## Your first month
 
-[Launch the game](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en) and follow the highlighted controls. Here’s a quick guide to the opening screens.
+[Launch the game](https://catoneone.github.io/meow-model-story/?lang=en) and follow the highlighted controls. Here’s a quick guide to the opening screens.
 
 | On screen | What to do |
 | --- | --- |
@@ -34,7 +34,9 @@ You’ve just rented two A100s. Lin Che wants one to remove duplicates from the 
 | Plan · End Month | Plan your schedule, then end the month to see progress and expenses. |
 | Continue | Resume your automatic save from the title screen. |
 
-Saves are local to the current browser and site. Switching languages keeps your progress. Saves do not sync across devices or browsers. Settings also has a separate manual save slot.
+Saves are local to the current browser and site. Switching languages keeps your progress. Saves do not sync across devices or browsers. The Settings menu also has a separate manual save slot.
+
+Run `npm run build:international` to create an English-first build in `sites/international/dist`. Add `?lang=zh` to open the Chinese edition. Saves stay on the site where you started playing.
 
 ## Run locally
 

@@ -8,7 +8,7 @@ export async function boot({ packs, css, js }) {
   const button = root.querySelector('button')
   let language = new URLSearchParams(location.search).get('lang')
   try { language ||= JSON.parse(localStorage.getItem('model-story.v2.language')) } catch {}
-  const en = language === 'en'
+  const en = (language || document.documentElement.dataset.defaultLanguage) === 'en'
   if (en) {
     root.setAttribute('aria-label', 'Loading game')
     document.documentElement.lang = 'en'

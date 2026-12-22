@@ -1,6 +1,6 @@
 # 大模型物语 · Meow Model Story
 
-**简体中文** · [English](README.en.md)　｜　[**中文试玩**](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=zh) · [**Play in English**](https://meow-model-story.zhiyuanalwang.chatgpt.site/?lang=en)　｜　[反馈 · Issues](https://github.com/catoneone/meow-model-story/issues)
+**简体中文** · [English](README.en.md)　｜　[**中文试玩**](https://catoneone.github.io/meow-model-story/?lang=zh) · [**Play in English**](https://catoneone.github.io/meow-model-story/?lang=en)　｜　[反馈 · Issues](https://github.com/catoneone/meow-model-story/issues)
 
 **四人一猫，开局零张卡。** 回到 2022 年，你会怎么经营一家大模型公司？
 
@@ -8,7 +8,7 @@
 
 标题页和游戏设置里都能切换中英文。两种语言共用同一份本地存档，切换时会保留公司名和游戏进度。
 
-[![杭州创业小屋实机画面，四位创始人在办公，橘猫在睡觉。点击试玩](docs/office.png)](https://meow-model-story.zhiyuanalwang.chatgpt.site/)
+[![杭州创业小屋实机画面，四位创始人在办公，橘猫在睡觉。点击试玩](docs/office.png)](https://catoneone.github.io/meow-model-story/?lang=zh)
 
 2022 年 12 月，杭州或旧金山。你刚租下两张 A100，林澈就想借走一张做语料去重。两张都拿去训练，模型有机会早点交付。留一张做研发，下次训练就能多喂点代码。月底要付两张卡的租金，客户却还没签字。
 
@@ -23,7 +23,7 @@
 
 ## 第一个月怎么玩
 
-点 [**在线试玩**](https://meow-model-story.zhiyuanalwang.chatgpt.site/) → **新游戏**，选城市、创始人出身，给公司起个名字。选「不熟悉术语」，伙伴会在第一次用到术语时解释。跟着高亮提示租卡、开训、分配研发资源，再结算第一个月。
+点 [**在线试玩**](https://catoneone.github.io/meow-model-story/?lang=zh) → **新游戏**，选城市、创始人出身，给公司起个名字。选「不熟悉术语」，伙伴会在第一次用到术语时解释。跟着高亮提示租卡、开训、分配研发资源，再结算第一个月。
 
 进度保存在当前浏览器和站点下。更换设备、浏览器或网址不会自动同步。设置里还有一个独立的手动存档位。
 
@@ -46,6 +46,8 @@ npx --yes serve sites/meow-model-story/dist
 ```
 
 打开终端显示的网址。网页版通过 HTTP 加载资源。仓库不包含预编译的发布包、个人存档或账号密钥。
+
+海外发行版可用 `npm run build:international` 生成至 `sites/international/dist`。首次打开默认显示英文，`?lang=zh` 可直达中文。不同站点之间不会自动同步浏览器存档。
 
 ## 开发与测试
 

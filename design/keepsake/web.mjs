@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile, readdir, unlink } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
 // Small, deterministic pixel skyline. It is part of the initial HTML.
-function skyline() {
+export function skyline() {
   let seed = 202212
   function rand(n) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
@@ -36,7 +36,8 @@ function skyline() {
   return svg
 }
 export async function publishFiles(screen) {
-  const dir = 'sites/meow-model-story/dist/'
+  const international = process.argv.includes('--international')
+  const dir = international ? 'sites/international/dist/' : 'sites/meow-model-story/dist/'
   await mkdir(dir + 'assets', { recursive: true })
   const files = new Map()
   function file(data, ext, folder = '') {
@@ -100,6 +101,24 @@ export async function publishFiles(screen) {
     .replace('<noscript>', '<noscript><style>#boot{display:none}body{color:white}</style>')
   if (html.includes('rel="stylesheet"') || !html.includes('<script>(async function boot'))
     throw Error('Loader not installed')
+  if (international) {
+    const title = 'Meow Model Story · AI Startup Simulator'
+    const description = 'Four founders, one cat, zero GPUs. Go back to December 2022 and run an AI startup in this free pixel-art browser game.'
+    html = html
+      .replace('<html lang="zh-CN">', '<html lang="en" data-default-language="en">')
+      .replace('<meta name="robots" content="noindex,nofollow">', '')
+      .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
+      .replace(/<meta name="description"[^>]+>/, [
+        '<meta name="description" content="' + description + '">',
+        '<meta property="og:title" content="' + title + '">',
+        '<meta property="og:description" content="' + description + '">',
+        '<meta property="og:type" content="website">',
+        '<meta name="twitter:card" content="summary_large_image">',
+      ].join('\n'))
+      .replace('请开启 JavaScript 来运行大模型物语。', 'Enable JavaScript to play Meow Model Story.')
+    if (!html.includes('data-default-language="en"') || html.includes('noindex'))
+      throw Error('International entry point missing')
+  }
   files.set('index.html', html)
   for (const [path, data] of files) await writeFile(dir + path, data)
   // Retire only previous fingerprinted outputs from this dedicated web build.

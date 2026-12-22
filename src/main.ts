@@ -76,7 +76,7 @@ function restore(key: string): G.Game | null {
   }
 }
 const languageParam = new URLSearchParams(location.search).get('lang')
-chooseLanguage((languageParam || load('language')) === 'en' ? 'en' : 'zh')
+chooseLanguage((languageParam || load('language') || document.documentElement.dataset.defaultLanguage) === 'en' ? 'en' : 'zh')
 watchLanguage()
 const prev = restore('auto')
 const reload =
